@@ -7,7 +7,7 @@ BeatWeave estimates beats, bars, tempo and key, then uses the observed beat cloc
 to plan transitions or simultaneous overlaps. Applications provide audio decoding,
 playback and UI.
 
-Version **0.10.0 is a development release**. Automatic bar selection still accepts
+Version **0.10.1 is a development release**. Automatic bar selection still accepts
 some incorrect interpretations and rejects some usable transitions. See
 [accuracy and limitations](docs/accuracy.md) before using it for unattended automix.
 
@@ -39,14 +39,13 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.adrielggmotion.beatweave:analysis:0.10.0")
-    implementation("io.github.adrielggmotion.beatweave:learned-beats:0.10.0")
-    implementation("io.github.adrielggmotion.beatweave:rubberband:0.10.0")
+    implementation("io.github.adrielggmotion.beatweave:analysis:0.10.1")
+    implementation("io.github.adrielggmotion.beatweave:learned-beats:0.10.1")
+    implementation("io.github.adrielggmotion.beatweave:rubberband:0.10.1")
 }
 ```
 
-These coordinates refer to artifacts you build locally. Version 0.10.0 has not
-yet been published to Maven Central. [Publishing](docs/publishing.md) covers
+[Publishing](docs/publishing.md) covers
 signing and the manually approved Central release process. The configured Maven
 group is `io.github.adrielggmotion.beatweave`.
 

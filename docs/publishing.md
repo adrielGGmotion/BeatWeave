@@ -1,6 +1,6 @@
 # Publishing to Maven Central
 
-BeatWeave 0.10.0 is not yet published to Maven Central. The verified Central
+The verified Central
 namespace is `io.github.adrielggmotion`, and the release group is
 `io.github.adrielggmotion.beatweave`. The public source repository is
 [github.com/adrielGGmotion/BeatWeave](https://github.com/adrielGGmotion/BeatWeave)
@@ -27,7 +27,7 @@ consistent. Local native builds inherit their host's system-library requirements
 Apple targets remain a separate experimental port and are rejected by the
 Central release configuration.
 
-Models are intentionally separate from Maven artifacts. With both verified
+Models are intentionally separate from Maven artifacts. With the verified
 models installed, `./gradlew modelDistribution` creates
 `dist/BeatWeave-models-<version>.zip`, including licenses and provenance. Attach
 that archive to the matching public repository release before announcing Maven
@@ -45,7 +45,7 @@ coordinates. See [model setup](models.md).
    `https://github.com/adrielGGmotion/BeatWeave`; `beatweaveRepositoryUrl` is
    already configured to this URL.
 5. The release group and version are configured in `gradle.properties` as
-   `io.github.adrielggmotion.beatweave` and `0.10.0`. Override them with
+   `io.github.adrielggmotion.beatweave` and `0.10.1`. Override them with
    `-PbeatweaveGroup=... -PbeatweaveVersion=...` only when needed. Project
    properties take precedence over environment variables. Versions already
    released on Central are immutable.
@@ -89,14 +89,14 @@ checks as well. If overriding coordinates, also pass matching `--group` and
 `--version` to the Python checker and `-PbeatweaveGroup`/`-PbeatweaveVersion` to
 the example build.
 
-With both models installed, also run:
+With all models installed, also run:
 
 ```sh
 ./gradlew --no-daemon --max-workers=2 :learned-beats:modelIntegrationTest modelDistribution
 ```
 
-The fuller [publication verifier](../tools/README.md) additionally runs both model
-variants in a network-denied JVM and inspects an optimized Android consumer APK.
+The fuller [publication verifier](../tools/README.md) additionally runs each model
+variant in a network-denied JVM and inspects an optimized Android consumer APK.
 Neither Android device execution nor musical accuracy follows from these checks.
 Keep the development/accuracy warning in the release notes.
 

@@ -53,6 +53,8 @@ class OrtBeatThisBackendTest {
 
     @Test fun finalModelRunsLocallyAndCloseIsIdempotent() = checkModel(BeatThisModelVariant.FINAL0)
 
+    @Test fun int8ModelRunsLocallyAndCloseIsIdempotent() = checkModel(BeatThisModelVariant.FINAL0_INT8)
+
     @Test
     fun modelIdentitySurvivesAnalysisAndDoesNotAliasAcrossVariants() {
         val identities =

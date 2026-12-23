@@ -22,6 +22,12 @@ enum class BeatThisModelVariant(
         "c8293b7b787e73b40ad5e899624dbe08763268031543ef7ebcab53f8e78da66f",
         "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
         "beat-this-final0",
+    ),
+    FINAL0_INT8(
+        "beat-this-final0-int8.onnx",
+        "6ac6b5f0321abfcac4a62d73253d95c883894409c36aef145d5eb7fd31a4bb9f",
+        "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+        "beat-this-final0-int8",
     );
 
     val modelId: String

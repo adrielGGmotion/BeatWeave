@@ -37,7 +37,7 @@ Run the tests that do not need model files:
 
 These tasks run 139 tests, including the native rendering tests. Four ONNX
 inference tests are a separate task because model files are distributed
-separately from the source. After [setting up both models](models.md), run:
+separately from the source. After [setting up all models](models.md), run:
 
 ```sh
 python3 tools/check-models.py

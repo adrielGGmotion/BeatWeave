@@ -9,21 +9,21 @@ from pathlib import Path
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("small0", "final0", "both"), default="both")
+    parser.add_argument("--variant", choices=("small0", "final0", "final0-int8", "all"), default="all")
     parser.add_argument(
         "--directory", type=Path,
         default=Path(__file__).resolve().parents[1] / "learned-beats/models",
     )
     args = parser.parse_args()
     provenance_root = Path(__file__).resolve().parents[1] / "learned-beats/models"
-    variants = ("small0", "final0") if args.variant == "both" else (args.variant,)
+    variants = ("small0", "final0", "final0-int8") if args.variant == "all" else (args.variant,)
     failed = False
     for variant in variants:
-        provenance_name = "provenance.json" if variant == "small0" else "final0-provenance.json"
+        provenance_name = "provenance.json" if variant == "small0" else f"{variant}-provenance.json"
         expected = json.loads((provenance_root / provenance_name).read_text())["onnx_sha256"]
         model = args.directory / f"beat-this-{variant}.onnx"
         if not model.is_file():
-            print(f"Missing {model.name}; extract the model archive into the repository root.")
+            print(f"Missing {model.name}; see docs/models.md.")
             failed = True
             continue
         with model.open("rb") as stream:

@@ -82,7 +82,8 @@ def main() -> int:
                   ROOT / "rubberband/native/CMakeLists.txt", ROOT / "learned-beats/tools/run_offline.c"]
         model_root = ROOT / "learned-beats/models"
         required_models = ("beat-this-small0.onnx", "beat-this-final0.onnx",
-                           "provenance.json", "final0-provenance.json")
+                           "beat-this-final0-int8.onnx",
+                           "provenance.json", "final0-provenance.json", "final0-int8-provenance.json")
         for name in required_models:
             if not (model_root / name).is_file():
                 raise RuntimeError(f"Required pinned model/provenance missing: {name}")

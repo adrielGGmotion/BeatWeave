@@ -3,7 +3,7 @@ plugins {
  kotlin("android") version "2.1.21"
 }
 val modelFile = file(providers.gradleProperty("beatweaveModel").get())
-require(modelFile.name.matches(Regex("beat-this-(small0|final0)\\.onnx")))
+require(modelFile.name.matches(Regex("beat-this-(small0|final0|final0-int8)\\.onnx")))
 android {
  namespace = "org.metrolist.beatweave.consumer"
  compileSdk = 35

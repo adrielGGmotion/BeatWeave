@@ -57,15 +57,16 @@ val jvmTests = tasks.named<Test>("jvmTest") {
 
 tasks.register<Test>("modelIntegrationTest") {
     group = "verification"
-    description = "Runs ONNX inference tests; requires both models in learned-beats/models."
+    description = "Runs ONNX inference tests; requires all models in learned-beats/models."
     dependsOn("jvmTestClasses")
     testClassesDirs = jvmTests.get().testClassesDirs
     classpath = jvmTests.get().classpath
     filter.includeTestsMatching(modelTestClass)
     workingDir = projectDir
-    inputs.files("models/beat-this-small0.onnx", "models/beat-this-final0.onnx")
+    val modelNames = listOf("beat-this-small0.onnx", "beat-this-final0.onnx", "beat-this-final0-int8.onnx")
+    inputs.files(modelNames.map { "models/$it" })
     doFirst {
-        for (name in listOf("beat-this-small0.onnx", "beat-this-final0.onnx")) {
+        for (name in modelNames) {
             require(file("models/$name").isFile) {
                 "Missing models/$name. See docs/models.md for model setup."
             }

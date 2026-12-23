@@ -4,7 +4,7 @@
 Builds run serially to avoid Gradle-cache contention. JVM inference runs with IP
 sockets denied and a new owned cache directory. Android verification is compile,
 R8 and package inspection only: this script never starts a device or emulator.
-Publish dist/maven and install both models before invoking this script.
+Publish dist/maven and install all models before invoking this script.
 """
 from __future__ import annotations
 import argparse
@@ -48,6 +48,7 @@ def main() -> None:
     models = [
         ('small0', ROOT/'learned-beats/models/beat-this-small0.onnx', ROOT/'learned-beats/models/provenance.json'),
         ('final0', ROOT/'learned-beats/models/beat-this-final0.onnx', ROOT/'learned-beats/models/final0-provenance.json'),
+        ('final0-int8', ROOT/'learned-beats/models/beat-this-final0-int8.onnx', ROOT/'learned-beats/models/final0-int8-provenance.json'),
     ]
     for variant, model_file, provenance in models:
         if digest(model_file) != json.loads(provenance.read_text())['onnx_sha256']:
@@ -129,7 +130,7 @@ def main() -> None:
         finally:
             report['elapsed_seconds'] = round(time.monotonic()-started, 3)
             (reports/'published-jvm-consumer-result.json').write_text(json.dumps(report, indent=2)+'\n')
-        print('PASS both published JVM model variants, automatic plans, native prepare/read/render and cleanup', flush=True)
+        print('PASS published JVM model variants, automatic plans, native prepare/read/render and cleanup', flush=True)
 
     if args.platform in ('android', 'both'):
         project = ROOT/'examples/android'

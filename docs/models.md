@@ -13,21 +13,27 @@ extract it from the repository root, then check the files:
 
 ```sh
 unzip /path/to/BeatWeave-models-0.10.0.zip
+curl -L -o learned-beats/models/beat-this-final0-int8.onnx \
+  https://github.com/adrielGGmotion/BeatWeave/releases/download/model-final0-int8/beat-this-final0-int8.onnx
 python3 tools/check-models.py
 ```
+
+That archive holds `small0` and `final0`. `final0-int8` is a separate download.
 
 | File in `learned-beats/models/` | Size | SHA-256 |
 | --- | ---: | --- |
 | `beat-this-small0.onnx` | 9,470,458 bytes | `b6d54bca156b039593b6d9d48fd3ab3e5d09be06bbbe2706f0376c9f103d5191` |
 | `beat-this-final0.onnx` | 82,113,665 bytes | `c8293b7b787e73b40ad5e899624dbe08763268031543ef7ebcab53f8e78da66f` |
+| `beat-this-final0-int8.onnx` | 22,742,176 bytes | `6ac6b5f0321abfcac4a62d73253d95c883894409c36aef145d5eb7fd31a4bb9f` |
 
 The backend recognizes each variant by its checksum. `small0` is smaller;
-`final0` has different accuracy and memory costs. Neither variant guarantees
+`final0` has different accuracy and memory costs, and `final0-int8` is `final0`
+quantized to int8, whose accuracy has not been measured. No variant guarantees
 correct bars. See [measured accuracy](accuracy.md) before choosing a default.
 
 Package one model as an Android asset or load it from a local desktop file.
 Weights are not embedded in the library AAR or JAR. Release maintainers can run
-`./gradlew modelDistribution` after installing both files to produce a verified
+`./gradlew modelDistribution` after installing all three files to produce a verified
 model ZIP with licenses and provenance in `dist/`. Distribute it alongside the
 matching public source release; see [Publishing](publishing.md).
 
@@ -37,7 +43,7 @@ any of these change.
 
 ## Export provenance
 
-The checked-in `provenance.json` and `final0-provenance.json` record upstream
+The checked-in `*provenance.json` files record upstream
 revision, checkpoint hashes, export versions, and numerical comparisons. Their
 references to `validation/` point into the separate 0.10.0 evidence archive.
 
