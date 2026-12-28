@@ -13,9 +13,6 @@ if (centralRelease) {
     require(repositoryUrl.orNull?.let { it.startsWith("https://") && java.net.URI(it).host != null } == true) {
         "Set beatweaveRepositoryUrl to the public source repository URL before a Central release."
     }
-    require(providers.gradleProperty("enableAppleTargets").orNull != "true") {
-        "Central releases currently support Android and JVM only."
-    }
 }
 
 allprojects {
