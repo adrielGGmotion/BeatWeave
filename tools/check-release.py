@@ -20,8 +20,11 @@ parser.add_argument('--native-library', type=Path, help='Require this exact bund
 args = parser.parse_args()
 namespace = {'m': 'http://maven.apache.org/POM/4.0.0'}
 
+publications = 0
+
 for module in ('analysis', 'learned-beats', 'rubberband'):
-    for target in ('', '-jvm', '-android'):
+    ios_targets = () if module == 'rubberband' else ('-iosarm64', '-iossimulatorarm64')
+    for target in ('', '-jvm', '-android', *ios_targets):
         artifact = module + target
         directory = args.repository / args.group.replace('.', '/') / artifact / args.version
         stem = f'{artifact}-{args.version}'
@@ -48,10 +51,12 @@ for module in ('analysis', 'learned-beats', 'rubberband'):
                        dep.findtext('m:artifactId', namespaces=namespace).startswith('analysis') and
                        dep.findtext('m:version', namespaces=namespace) == args.version
                        for dep in dependencies), f'{artifact}: missing transitive analysis dependency'
-        suffixes = ('.pom', '.module', '.aar' if target == '-android' else '.jar',
-                    '-sources.jar', '-javadoc.jar')
+        extension = '.aar' if target == '-android' else '.klib' if target in ios_targets else '.jar'
+        suffixes = ('.pom', '.module', extension, '-sources.jar', '-javadoc.jar')
         if not target:
             suffixes += ('-kotlin-tooling-metadata.json',)
+        if target in ios_targets:
+            suffixes += ('-metadata.jar',)
         for suffix in suffixes:
             file = directory / (stem + suffix)
             assert file.is_file() and file.stat().st_size, f'Missing {file}'
@@ -73,6 +78,10 @@ for module in ('analysis', 'learned-beats', 'rubberband'):
             license_file = 'COPYING' if module == 'rubberband' else 'LICENSE'
             assert f'META-INF/{license_file}' in archive.namelist(), f'{artifact}: missing license'
             assert not any(name.endswith('.onnx') for name in archive.namelist()), artifact
+            if target in ios_targets:
+                manifest = archive.read('default/manifest').decode().splitlines()
+                native_target = 'ios_arm64' if target == '-iosarm64' else 'ios_simulator_arm64'
+                assert f'native_targets={native_target}' in manifest, f'{artifact}: wrong native target'
             if module == 'rubberband' and target == '-jvm':
                 binary = archive.read('META-INF/native/linux-x86_64/libbeatweave_rubberband.so')
                 assert binary[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', binary, 18)[0] == 62
@@ -81,5 +90,6 @@ for module in ('analysis', 'learned-beats', 'rubberband'):
             if module == 'rubberband' and target == '-android':
                 for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
                     assert f'jni/{abi}/libbeatweave_rubberband.so' in archive.namelist(), abi
+        publications += 1
         print(f'PASS {args.group}:{artifact}:{args.version}')
-print('PASS all 9 Maven publications; no upload performed')
+print(f'PASS all {publications} Maven publications; no upload performed')

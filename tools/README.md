@@ -19,7 +19,7 @@ Gradle or the Android SDK.
 | Command | Purpose |
 | --- | --- |
 | `./tools/verify-library.sh` | Compile the modules and run JVM tests, native audio checks, and model lifecycle checks on Linux. |
-| `python3 tools/check-release.py` | Check all nine local publications, POMs, sources, documentation, and native payloads without models or credentials. |
+| `python3 tools/check-release.py` | Check all 13 local publications, POMs, sources, documentation, and native payloads without models or credentials. |
 | `python3 tools/verify-publications.py` | Check the local Maven artifacts through the standalone JVM and Android consumers. |
 
 The host verifier downloads checksum-pinned dependencies to `.cache/verify`.

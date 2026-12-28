@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Publish `iosArm64` and `iosSimulatorArm64` klibs of `analysis` and
+  `learned-beats`. The `enableAppleTargets` property is gone; the targets are
+  always on and build on the Linux release host.
+
 ## 0.11.0
 
 - Let explicit `LocalMixPlanner.transition` pair canonical pulses when bar pulse

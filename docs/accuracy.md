@@ -138,8 +138,9 @@ clock tests verify the renderer, not automatic interpretation of real music.
 
 Android verification covered compilation, R8/JNI retention and native packaging,
 including 16 KiB alignment. No Android device or emulator was run. Linux x86_64/JVM
-was exercised; Apple builds and runtime were not. Declared iOS targets do not
-include iOS inference or stretching adapters.
+was exercised; Apple builds and runtime were not. CI has since added the common
+tests on an iOS simulator. The iOS targets do not include inference or stretching
+adapters, and no iOS device was run.
 
 Supplied-song checks also found coverage regressions. In 0.10, both models rendered
 a 16-bar *Yeah, No → Somebody Told Me* transition, but declined full shared

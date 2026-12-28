@@ -9,11 +9,8 @@ kotlin {
         publishLibraryVariants("release")
     }
     jvm()
-
-    if (providers.gradleProperty("enableAppleTargets").orNull == "true") {
-        iosArm64()
-        iosSimulatorArm64()
-    }
+    iosArm64()
+    iosSimulatorArm64()
 
     sourceSets {
         commonMain.dependencies {

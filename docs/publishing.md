@@ -12,8 +12,9 @@ require maintainer review and explicit approval before publication.
 
 ## Release contents
 
-The default build produces nine Maven publications: KMP metadata, Android, and
-JVM variants of each module. They include POM metadata, Kotlin sources, and a
+The default build produces 13 Maven publications: KMP metadata, Android, and JVM
+variants of each module, plus `iosArm64` and `iosSimulatorArm64` klibs of `analysis`
+and `learned-beats`. They include POM metadata, Kotlin sources, and a
 `javadoc` JAR containing the usage/build documentation rather than generated API
 reference pages. Rubber Band source JARs also contain the native source tree,
 CMake build files, and GPL notices.
@@ -21,14 +22,13 @@ CMake build files, and GPL notices.
 Android native libraries cover arm64-v8a, armeabi-v7a, and x86_64. The JVM JAR
 bundles a Linux x86_64 library and extracts it to a private temporary file when
 no library is available through `java.library.path`. The temporary directory
-must permit loading native code. Windows, macOS, musl Linux, and iOS adapters
+must permit loading native code. Windows, macOS, musl Linux, and iOS native adapters
 are not supplied or tested by this release setup.
 
 Build releases on Linux x86_64 with JDK 17 and the [pinned toolchain](build.md).
 Use Ubuntu 24.04, as CI does, to keep the bundled binary's glibc baseline
 consistent. Local native builds inherit their host's system-library requirements.
-Apple targets remain a separate experimental port and are rejected by the
-Central release configuration.
+The same host builds the iOS klibs; see [iOS targets](build.md#ios-targets).
 
 Models are intentionally separate from Maven artifacts. With both verified
 models installed, `./gradlew modelDistribution` creates
